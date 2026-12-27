@@ -12,7 +12,7 @@ Claude Code は、言語を設定し CLAUDE.md で指示していても、セッ
 
 Mods に対応した Claude Code（CLI、デスクトップアプリの Code タブ、VS Code 拡張）
 
-Mods の詳細: [公式ドキュメント](https://code.claude.com/docs/en/plugins/mods/overview.md)
+Mods の詳細: [公式ドキュメント](https://code.claude.com/docs/ja/plugins/mods/overview)
 
 ## インストール
 

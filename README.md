@@ -16,7 +16,7 @@ It happens [most often with Opus 5.5](https://github.com/anthropics/claude-code/
 
 A version of Claude Code that supports mods (CLI, Code tab in the desktop app, or VS Code extension)
 
-More about mods: [official documentation](https://code.claude.com/docs/en/plugins/mods/overview.md)
+More about mods: [official documentation](https://code.claude.com/docs/en/plugins/mods/overview)
 
 ## Installation
 
