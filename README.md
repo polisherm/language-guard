@@ -8,7 +8,9 @@
 
 language-guard is a Claude Code mod that detects when Claude's replies switch to English and keeps them in the language you set. It translates English paragraphs into that language before they appear on screen.
 
-Claude Code sometimes switches to English partway through a session, even if you have set a language and added instructions to CLAUDE.md. Users of many languages, including Japanese, Korean, German, and French, have [reported this](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+English+mid-session). It has been [reported most often with Opus 5.5](https://github.com/anthropics/claude-code/issues/96326). It is much less common with Opus 5.6, but it has not gone away.
+Claude Code sometimes switches to English partway through a session, even if you have set a language and added instructions to CLAUDE.md. Users of many languages, including Japanese, Korean, German, and French, have [reported this](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+English+mid-session).
+
+It happens [most often with Opus 5.5](https://github.com/anthropics/claude-code/issues/96326). It is much less common with Opus 5.6, but it has not gone away.
 
 ## Requirements
 
