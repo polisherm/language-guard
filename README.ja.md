@@ -4,9 +4,9 @@
 
 language-guard は、Claude Code の返事が英語に切り替わるのを検知して、設定した言語に保つ mod です。英語で書かれた段落は、画面に出る前に設定した言語に翻訳します。
 
-Claude Code は、言語を設定し CLAUDE.md で指示していても、セッションの途中から英語で返事をすることがあります。日本語以外の利用者（韓国語、ドイツ語、フランス語など）にも[同じ現象](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+English+mid-session)が起きています。
+Claude Code は、言語を設定し CLAUDE.md で指示していても、セッションの途中から[英語で返事をすることがあります](https://github.com/anthropics/claude-code/issues/96326)。日本語以外の利用者（[韓国語](https://github.com/anthropics/claude-code/issues/104035)、[ドイツ語](https://github.com/anthropics/claude-code/issues/99603)、[スペイン語](https://github.com/anthropics/claude-code/issues/104137)など）にも同じ現象が起きています。
 
-[Opus 5.5 で特に多く](https://github.com/anthropics/claude-code/issues/96326)、Opus 5.6 では大きく減りましたが、なくなってはいません。
+[Opus 5.5 で特に多く](https://github.com/anthropics/claude-code/issues/99704)、Opus 5.6 では大きく減りましたが、なくなってはいません。
 
 ## 動作環境
 
