@@ -1,0 +1,14 @@
+{
+  "name": "language-guard",
+  "owner": {
+    "name": "polisherm"
+  },
+  "description": "Keeps Claude Code's replies in your language",
+  "plugins": [
+    {
+      "name": "language-guard",
+      "source": "./",
+      "description": "Detects when Claude's replies switch to English and translates them into the language you set before they appear on screen."
+    }
+  ]
+}

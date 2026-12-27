@@ -1,0 +1,11 @@
+{
+  "name": "language-guard",
+  "version": "0.1.0",
+  "description": "Detects when Claude's replies switch to English and translates them into the language you set before they appear on screen.",
+  "author": {
+    "name": "polisherm"
+  },
+  "repository": "https://github.com/polisherm/language-guard",
+  "license": "MIT",
+  "keywords": ["language", "translation", "japanese", "korean", "chinese", "german", "french", "spanish", "mod"]
+}
