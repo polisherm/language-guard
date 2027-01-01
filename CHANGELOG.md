@@ -2,7 +2,12 @@
 
 ## 0.1.1 - 2027-01-01
 
+### English
+
 - Fixed replies in languages such as Japanese, Chinese and Korean being taken for English when they contain long names, such as class names and product names
+
+### 日本語
+
 - 日本語・中国語・韓国語などの返事に長いクラス名や製品名が含まれていると、英語と誤って判定する問題を修正しました
 
 ## 0.1.0 - 2026-12-28
