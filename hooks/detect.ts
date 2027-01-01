@@ -28,6 +28,13 @@ export const SCRIPT_MIN_LATIN = 8
 export const SCRIPT_MIN_SETTLED = 10
 
 /**
+ * A text that holds characters of a `script` language needs this many common English words before it can count as English.
+ * Without this, product names and long class names made Japanese look like English. In 289,220 paragraphs, leaving out
+ * names and links and asking for 2 words cleared about 1,000 of them, and missed 7 more short English ones.
+ */
+export const MIXED_MIN_ENGLISH = 2
+
+/**
  * At or above this share of English function words, a text in a `words` language counts as English.
  * The share was at least 0.67 in the English paragraphs and at most 0.27 in the others, so 0.5 separates them all.
  */
@@ -90,6 +97,27 @@ function getWordSets(lang: Language & { detector: { kind: 'words' } }): WordSets
   return sets
 }
 
+const ENGLISH_WORD_SET: ReadonlySet<string> = new Set(ENGLISH_WORDS)
+
+/** `prose` without link texts and names from code, such as `getUserName` and `user_name` */
+function dropNames(prose: string): string {
+  return prose
+    .replace(/\[[^\]\n]*\]/g, ' ')
+    .replace(/(?<!\w)(?=\w*(?:[a-z0-9][A-Z]|_))[A-Za-z_]\w*/g, ' ')
+}
+
+/**
+ * Whether a text in which Latin letters far outnumber the characters of a `script` language is an English sentence,
+ * and not a sentence in that language with long names in it, such as "UserProfileAndSettingsFunction を直しました。"
+ * @param hasTarget whether the text holds any character of the language
+ */
+function isEnglishSentence(text: string, hasTarget: boolean): boolean {
+  const body = dropNames(extractProse(text))
+  const words = (body.toLowerCase().match(/(?<!\w)[a-z]+(?:'[a-z]+)?(?!\w)/g) ?? []).filter((w) => ENGLISH_WORD_SET.has(w)).length
+  if (hasTarget) return words >= MIXED_MIN_ENGLISH
+  return words > 0 || (body.match(/[A-Za-z]/g) ?? []).length >= SCRIPT_MIN_LATIN
+}
+
 /** Counts of English and target-language evidence in `text` */
 export function countEvidence(text: string, lang: Language): { english: number; target: number } {
   const body = extractProse(text)
@@ -115,7 +143,7 @@ export function isEnglish(text: string, lang: Language): boolean {
   const { english, target } = countEvidence(text, lang)
   if (lang.detector.kind === 'script') {
     if (english < SCRIPT_MIN_LATIN) return false
-    return target / (target + english) < SCRIPT_RATIO
+    return target / (target + english) < SCRIPT_RATIO && isEnglishSentence(text, target > 0)
   }
   if (english < WORDS_MIN_ENGLISH) return false
   return english / (english + target) >= WORDS_RATIO

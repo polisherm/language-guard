@@ -117,6 +117,36 @@ describe('non-Latin-script languages', () => {
   }
 })
 
+describe('names in a non-Latin-script language', () => {
+  test('a sentence made mostly of names does not count as English', async () => {
+    for (const text of [
+      'UserProfileAndSettingsFunction を直しました。',
+      'UserProfileAndSettingsFunction です。',
+      'user_profile_settings と MAX_RETRY_COUNT を確認します。',
+      'README、CHANGELOG を更新。',
+      '## Google AI Pro で増える Gemini',
+      'PR #14 を merge commit で merge する。',
+    ]) expect([text, isEnglish(text, lang('ja'))]).toEqual([text, false])
+    expect(isEnglish('HttpRequestMessageHandler를 고쳤습니다.', lang('ko'))).toBe(false)
+    expect(isEnglish('已修复 HttpRequestMessageHandler。', lang('zh'))).toBe(false)
+  })
+
+  test('names and links alone do not count as English', async () => {
+    for (const text of ['UserProfileAndSettingsFunction', '- [Output styles - Claude Code Docs](https://example.com/a)']) {
+      expect([text, isEnglish(text, lang('ja'))]).toEqual([text, false])
+    }
+  })
+
+  test('an English sentence with names or a quote in the language still counts as English', async () => {
+    for (const text of [
+      'Now NutritionEstimateMarkdownBuilder.',
+      'I fixed UserProfileAndSettingsFunction and the tests pass.',
+      "Meanwhile check the issue's 完了条件 and the source comment.",
+      'Rendering finished successfully.',
+    ]) expect([text, isEnglish(text, lang('ja'))]).toEqual([text, true])
+  })
+})
+
 describe('extractProse', () => {
   test('drops code, link targets, URLs and paths', async () => {
     const text = 'See [docs](https://example.com/a) and `npm run build`, then /usr/local/bin and C:\\Users\\x.\n```\ncode here\n```'
