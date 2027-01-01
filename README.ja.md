@@ -16,22 +16,17 @@ Mods の詳細: [公式ドキュメント](https://code.claude.com/docs/ja/plugi
 
 ## インストール
 
-Claude Code で次のコマンドを順に実行します。
+Claude Code で次のコマンドを順に実行します。`japanese` は使いたい言語に変えてください。
 
 ```
 /plugin marketplace add polisherm/language-guard
 /plugin install language-guard@language-guard
-```
-
-## 設定
-
-Claude Code の `language` をすでに設定している場合は、その言語を使います。まだ設定していない場合は、次のコマンドで設定します。
-
-```
 /language-guard japanese
 ```
 
-このコマンドは、Claude Code の設定ファイル `~/.claude/settings.json` の `language` を変更します。コマンドを実行したとき以外に設定を変更することはありません。
+最後のコマンドは、Claude Code の設定ファイル `~/.claude/settings.json` の `language` を変更します（`/config language=japanese` とほぼ同等です）。コマンドを実行したとき以外に設定を変更することはありません。
+
+言語が設定されていないと、language-guard は動作しません。
 
 ## 対応言語
 

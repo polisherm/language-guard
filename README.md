@@ -20,22 +20,17 @@ More about mods: [official documentation](https://code.claude.com/docs/en/plugin
 
 ## Installation
 
-Run these commands in Claude Code, in order:
+Run these commands in Claude Code, in order. Replace `japanese` with your language:
 
 ```
 /plugin marketplace add polisherm/language-guard
 /plugin install language-guard@language-guard
-```
-
-## Configuration
-
-If `language` is already set in Claude Code, language-guard uses that language. If not, set it with this command:
-
-```
 /language-guard japanese
 ```
 
-This command changes `language` in the Claude Code settings file, `~/.claude/settings.json`. language-guard does not change your settings at any other time.
+The last command changes `language` in the Claude Code settings file, `~/.claude/settings.json` (nearly equivalent to `/config language=japanese`). language-guard does not change your settings at any other time.
+
+language-guard does nothing until a language is set.
 
 ## Supported languages
 
