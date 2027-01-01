@@ -12,11 +12,15 @@
 
 ## 0.1.0 - 2026-12-28
 
+### English
+
 First release.
 
 - Detects when Claude's replies switch to English and translates them into the language you set before they appear on screen
 - Supports 16 languages
 - `/language-guard` sets the language and shows a log of what was translated
+
+### 日本語
 
 最初のリリースです。
 
