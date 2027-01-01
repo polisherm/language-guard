@@ -2,14 +2,19 @@
 
 [日本語](CHANGELOG.ja.md)
 
-## 0.1.1 - 2027-01-01
+## [0.1.1] - 2027-01-01
 
-- Fixed replies in languages such as Japanese, Chinese and Korean being taken for English when they contain long names, such as class names and product names
+### Fixed
 
-## 0.1.0 - 2026-12-28
+- Replies in languages such as Japanese, Chinese and Korean were taken for English when they contained long names, such as class names and product names
 
-First release.
+## [0.1.0] - 2026-12-28
 
-- Detects when Claude's replies switch to English and translates them into the language you set before they appear on screen
-- Supports 16 languages
-- `/language-guard` sets the language and shows a log of what was translated
+### Added
+
+- Detection of replies that switch to English, and translation into the language you set before they appear on screen
+- Support for 16 languages
+- `/language-guard` command to set the language and show a log of what was translated
+
+[0.1.1]: https://github.com/polisherm/language-guard/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/polisherm/language-guard/releases/tag/v0.1.0
