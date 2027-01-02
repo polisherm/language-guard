@@ -2,11 +2,11 @@
 
 [English](README.md)
 
-language-guard は、Claude Code の返事が英語に切り替わるのを検知して、設定した言語に保つ mod です。英語で書かれた段落は、画面に出る前に設定した言語に翻訳します。
+Claude Code は、言語を設定し CLAUDE.md で指示していても、セッションの途中から[英語で返事をすることがあります](https://github.com/anthropics/claude-code/issues/96326)。日本語だけでなく、[韓国語](https://github.com/anthropics/claude-code/issues/104035)、[ドイツ語](https://github.com/anthropics/claude-code/issues/99603)、[スペイン語](https://github.com/anthropics/claude-code/issues/104137)などの利用者にも同じ現象が起きています。
 
-Claude Code は、言語を設定し CLAUDE.md で指示していても、セッションの途中から[英語で返事をすることがあります](https://github.com/anthropics/claude-code/issues/96326)。日本語以外の利用者（[韓国語](https://github.com/anthropics/claude-code/issues/104035)、[ドイツ語](https://github.com/anthropics/claude-code/issues/99603)、[スペイン語](https://github.com/anthropics/claude-code/issues/104137)など）にも同じ現象が起きています。
+[Opus 5.5 で特に多く](https://github.com/anthropics/claude-code/issues/99704)、Opus 5.6 では大きく減りましたが、なくなってはいません。language-guard は、この問題を回避するため、英語の返事を画面に出る前に検知して、設定した言語に翻訳する mod です。
 
-[Opus 5.5 で特に多く](https://github.com/anthropics/claude-code/issues/99704)、Opus 5.6 では大きく減りましたが、なくなってはいません。
+作った経緯と仕組みの解説: [Zenn の記事](https://zenn.dev/polisherm/articles/607e3ab0642bb8)
 
 ## 動作環境
 
