@@ -1,29 +1,31 @@
 import { ENGLISH_WORDS, LANGUAGES, type Language } from './languages'
 
-// The limits below were chosen by measuring on real text (December 2026).
+// The limits below were chosen by measuring on real text (December 2026 and January 2027).
 //
-// - `script` languages: the author's own Claude Code replies, 64,004 in Japanese and 1,347 in English.
-//   The other `script` languages use the same limits. They were not tuned one by one.
+// - `script` languages: the author's own Claude Code replies, about 74,500 in Japanese and 1,556 in English.
+//   The other `script` languages use the same limits. They were not tuned one by one. Korean, Chinese and Russian were
+//   checked on four pages of the Claude Code documentation, about 775 paragraphs in each.
 // - `words` languages: four pages of the Claude Code documentation in English, German, French, Spanish, Portuguese and
 //   Italian, about 1,900 paragraphs in each.
 
 /**
  * Below this share of target-language characters, a text in a `script` language counts as English.
- * Replies that quote the other language overlap, so no value is perfect. At 0.2, 4.5% of the English replies were missed
- * and 0.2% of the Japanese ones were taken for English. At 0.1, 13% were missed; at 0.3, 0.7% were taken for English.
+ * Replies that quote the other language overlap, so no value is perfect. At 0.4, 37 of the English replies were missed and
+ * 62 of the Japanese ones had a part sent to be translated, most of them a part that was in English. At 0.2, it was 65
+ * and 48; at 0.5, 33 and 71. A value this high works only together with MIXED_MIN_ENGLISH.
  */
-export const SCRIPT_RATIO = 0.2
+export const SCRIPT_RATIO = 0.4
 
 /**
  * A text in a `script` language needs this many Latin letters before it can count as English.
- * Shorter texts are often just a name or a command. At 8, 5 of the English replies were missed; at 16, 48.
+ * Shorter texts are often just a name or a command. At 8, 5 of the English replies were missed; at 16, 64.
  */
 export const SCRIPT_MIN_LATIN = 8
 
 /**
  * A text in a `script` language counts as settled once it holds this many target-language characters.
  * A higher value catches more English that starts with a quote, but every reply starts to appear later.
- * At 5, 39 of the English replies were settled by mistake; at 10, 30; at 20, 19.
+ * At 5, 40 of the English replies were settled by mistake; at 10, 32; at 20, 19.
  */
 export const SCRIPT_MIN_SETTLED = 10
 

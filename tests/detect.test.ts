@@ -143,7 +143,14 @@ describe('names in a non-Latin-script language', () => {
       'I fixed UserProfileAndSettingsFunction and the tests pass.',
       "Meanwhile check the issue's 完了条件 and the source comment.",
       'Rendering finished successfully.',
+      'Now the 設計原則 note.',
     ]) expect([text, isEnglish(text, lang('ja'))]).toEqual([text, true])
+    expect(isEnglish('Now the 설계 원칙 note.', lang('ko'))).toBe(true)
+    expect(isEnglish('Now the 设计原则 note.', lang('zh'))).toBe(true)
+  })
+
+  test('a sentence in the language with an English quote does not count as English', async () => {
+    expect(isEnglish('確認画面には "Do you want to add a new file to the list?" と出るので、そのまま Yes を選んでください。', lang('ja'))).toBe(false)
   })
 })
 

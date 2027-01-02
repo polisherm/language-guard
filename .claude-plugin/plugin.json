@@ -1,6 +1,6 @@
 {
   "name": "language-guard",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Detects when Claude's replies switch to English and translates them into the language you set before they appear on screen.",
   "author": {
     "name": "polisherm"
