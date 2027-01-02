@@ -66,7 +66,8 @@ type LogEntry = {
 }
 
 const LOG_KEY = 'log'
-const LOG_SIZE = 100
+/** How many entries are kept: about 100 KB. The store holds 4 MiB, and a write over that fails */
+const LOG_SIZE = 1000
 
 async function record($: EngineInterface, entry: Omit<LogEntry, 'at'>): Promise<void> {
   try {
@@ -92,15 +93,15 @@ const LABELS: Record<LogEntry['action'], string> = {
   askedRewrite: 'Asked Claude to rewrite',
 }
 
-/** How many of the latest entries `/language-guard` shows. `/language-guard all` shows every entry */
+/** How many of the latest entries `/language-guard` shows. `/language-guard <number>` shows that many */
 const RECENT_ENTRIES = 10
 
 /**
- * What `/language-guard` shows of the log: counts by action, then the entries, the latest first.
+ * What `/language-guard` shows of the log: counts by action over the whole log, then the latest entries, newest first.
  * @param log the saved entries, the oldest first
- * @param all whether to list every entry rather than the latest few
+ * @param count how many entries to list, 1 or more
  */
-export function formatLog(log: readonly LogEntry[], all = false): string {
+export function formatLog(log: readonly LogEntry[], count = RECENT_ENTRIES): string {
   // A log saved by an earlier version may hold actions that are no longer recorded
   const known = log.filter((e) => e.action in LABELS)
   if (known.length === 0) return 'No English caught yet.'
@@ -110,12 +111,12 @@ export function formatLog(log: readonly LogEntry[], all = false): string {
     `Last ${known.length} actions (since ${formatLocalTime(known[0]!.at).slice(0, 10)})`,
     [...counts].map(([k, v]) => `${k}: ${v}`).join(', '),
     '',
-    ...known.slice(all ? 0 : -RECENT_ENTRIES).reverse().map((e) => {
+    ...known.slice(-count).reverse().map((e) => {
       const time = e.ms === undefined ? '' : ` in ${(e.ms / 1000).toFixed(1)} s`
       return `${formatLocalTime(e.at)}  ${LABELS[e.action]}: ${e.chars} characters of English${time} (${e.lang})`
     }),
   ]
-  if (!all && known.length > RECENT_ENTRIES) lines.push('', `${known.length - RECENT_ENTRIES} older entries: /language-guard all`)
+  if (known.length > count) lines.push('', `${known.length - count} older entries. To show more: /language-guard <number>`)
   return lines.join('\n')
 }
 
@@ -210,7 +211,7 @@ export const register: Register = (on) => {
     await $.command.register({
       name: 'language-guard',
       description: 'Set the language to keep Claude in, or show the current one and the recent log',
-      argumentHint: '[language | all]',
+      argumentHint: '[language | number of log entries]',
     })
     return next(e)
   })
@@ -227,12 +228,12 @@ export const register: Register = (on) => {
   })
 
   on('command.run', { command: 'language-guard' }, async ($, e) => {
-    const name = e.args.trim()
-    const all = name.toLowerCase() === 'all'
-    if (name && !all) return { text: await setLanguage($, name) }
+    const arg = e.args.trim()
+    const count = /^[1-9]\d*$/.test(arg) ? Number(arg) : undefined
+    if (arg && !count) return { text: await setLanguage($, arg) }
     const log = (await $.store.get(LOG_KEY)) as LogEntry[] | undefined
     const { language } = (await $.settings.read()) as { language?: unknown }
-    return { text: `${formatStatus(language)}\n\n${formatLog(Array.isArray(log) ? log : [], all)}` }
+    return { text: `${formatStatus(language)}\n\n${formatLog(Array.isArray(log) ? log : [], count)}` }
   })
 
   on('tool.call', async ($, e, next) => {

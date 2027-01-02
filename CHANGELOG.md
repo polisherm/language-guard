@@ -2,6 +2,13 @@
 
 [日本語](CHANGELOG.ja.md)
 
+## [0.1.2] - 2027-01-02
+
+### Changed
+
+- The log keeps the last 1,000 entries instead of 100
+- `/language-guard <number>` shows that many log entries, such as `/language-guard 50`. It replaces `/language-guard all`
+
 ## [0.1.1] - 2027-01-01
 
 ### Fixed
@@ -16,5 +23,6 @@
 - Support for 16 languages
 - `/language-guard` command to set the language and show a log of what was translated
 
+[0.1.2]: https://github.com/polisherm/language-guard/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/polisherm/language-guard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/polisherm/language-guard/releases/tag/v0.1.0

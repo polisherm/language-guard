@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'claude-code/testing'
+import { describe, expect, mock, test } from 'claude-code/testing'
 import { formatLocalTime, formatStatus, formatLog } from '../hooks/guard'
 import { LANGUAGES, toEnglishName } from '../hooks/languages'
 
@@ -25,15 +25,18 @@ describe('formatLog', () => {
     const lines = formatLog(Array.from({ length: 12 }, (_, i) => ({ at, lang: 'ja', action: 'translated' as const, chars: i, ms: 1 }))).split('\n')
     expect(lines.length).toBe(3 + 10 + 2)
     expect(lines[3]).toContain('11 characters')
-    expect(lines.at(-1)).toBe('2 older entries: /language-guard all')
+    expect(lines.at(-1)).toBe('2 older entries. To show more: /language-guard <number>')
   })
 
-  test('shows every entry with all, and drops actions that are no longer recorded', async () => {
+  test('shows as many entries as asked, counts them all, and drops actions that are no longer recorded', async () => {
     const at = '2026-11-25T09:00:00.000Z'
     const log = Array.from({ length: 50 }, () => [{ at, lang: 'ja', action: 'translated', chars: 1, ms: 1 }, { at, lang: 'ja', action: 'step', chars: 0 }]).flat()
-    const text = formatLog(log as never, true)
-    expect(text.split('\n').length).toBe(3 + 50)
+    const text = formatLog(log as never, 30)
+    expect(text.split('\n').length).toBe(3 + 30 + 2)
+    expect(text).toContain('Translated: 50')
+    expect(text).toContain('20 older entries')
     expect(text).not.toContain('step')
+    expect(formatLog(log as never, 1000).split('\n').length).toBe(3 + 50)
   })
 
   test('formatLocalTime pads and uses the local clock', async () => {
@@ -88,6 +91,21 @@ describe('/language-guard <language>', () => {
     const text = await run($, 'klingon')
     expect(text).toContain('was not changed')
     expect(text).toContain('japanese (日本語)')
+    expect(set).toEqual([])
+  })
+
+  test('a number shows that many log entries and does not change the language', async ($, on) => {
+    const set: unknown[] = []
+    on('config.set', (_, e) => {
+      set.push(e.value)
+      return { value: e.value }
+    })
+    on('settings.read', async () => ({ value: { language: 'japanese' } }))
+    mock.store(on, { log: Array.from({ length: 60 }, () => ({ at: '2026-11-25T09:00:00.000Z', lang: 'ja', action: 'translated', chars: 1, ms: 1 })) })
+    const text = await run($, '50')
+    expect(text).toContain('Language: 日本語')
+    expect(text.match(/characters of English/g)?.length).toBe(50)
+    expect(text).toContain('10 older entries')
     expect(set).toEqual([])
   })
 })

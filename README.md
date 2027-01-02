@@ -53,7 +53,7 @@ The Claude Code conversation history keeps the translation.
 
 ## Log
 
-language-guard does not show a notification when it translates, so it keeps a log that you can use to check that it is working. It saves only the following items, for the last 100 entries, on your computer:
+language-guard does not show a notification when it translates, so it keeps a log that you can use to check that it is working. It saves only the following items, for the last 1,000 entries, on your computer:
 
 - Date and time
 - Language
@@ -66,7 +66,7 @@ It does not save any text from your conversations.
 You can view the log with these commands:
 
 - `/language-guard`: the last 10 entries
-- `/language-guard all`: all saved entries
+- `/language-guard 50`: the last 50 entries (you can use any number)
 
 ## Notes
 

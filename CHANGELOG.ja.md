@@ -2,6 +2,13 @@
 
 [English](CHANGELOG.md)
 
+## [0.1.2] - 2027-01-02
+
+### Changed
+
+- ログの保存件数を 100 件から 1,000 件に変更
+- `/language-guard 50` のように、表示するログの件数を指定できるように変更。`/language-guard all` は廃止
+
 ## [0.1.1] - 2027-01-01
 
 ### Fixed
@@ -16,5 +23,6 @@
 - 16 言語に対応
 - 言語を設定し、翻訳のログを確認できる `/language-guard` コマンドを追加
 
+[0.1.2]: https://github.com/polisherm/language-guard/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/polisherm/language-guard/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/polisherm/language-guard/releases/tag/v0.1.0
